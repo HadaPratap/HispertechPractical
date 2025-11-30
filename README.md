@@ -106,6 +106,41 @@ flutter build ipa --release
 ```
 
 ---
+### CI/CD Pipeline
+
+This project includes GitHub Actions workflows for automated testing and builds:
+
+#### Continuous Integration (`.github/workflows/ci.yml`)
+
+Runs on every push and pull request to `main`, `master`, or `develop`:
+
+- **Analyze & Test**: Code formatting, static analysis, and unit tests
+- **Build Android**: Generates APK and App Bundle artifacts
+- **Build iOS**: Generates iOS build (macOS runners only)
+- **Android Lint**: Runs Gradle lint checks
+
+#### Continuous Deployment (`.github/workflows/cd.yml`)
+
+Runs on tag pushes (e.g., `v1.0.0`) or manual workflow dispatch:
+
+- **Release Build**: Creates release artifacts
+- **GitHub Release**: Automatically uploads APK/App Bundle to GitHub Releases
+
+**To create a release:**
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Or use the GitHub Actions UI to manually trigger a build with custom options.
+
+**Workflow Features:**
+- ✅ Flutter version caching for faster builds
+- ✅ Parallel job execution
+- ✅ Artifact retention (7 days for CI, permanent for releases)
+- ✅ Automatic version extraction from `pubspec.yaml`
+
+---
 
 ### Feature Highlights
 
@@ -124,9 +159,6 @@ flutter build ipa --release
 3. Add encrypted token storage and robust error monitoring.
 4. Support iOS platform views with a matching native implementation.
 
-Enjoy building! 🎥📱
-
-# hisper_assesment
 
 A new Flutter project.
 
