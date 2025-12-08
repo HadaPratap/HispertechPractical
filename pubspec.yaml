@@ -54,7 +54,7 @@ dependencies:
 
   # UI helpers
   flutter_native_splash: ^2.4.2
-  google_fonts: ^6.2.1
+  google_fonts: ^6.3.3
 
   # Permissions
   permission_handler: ^11.3.1
