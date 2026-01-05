@@ -37,7 +37,7 @@ dependencies:
 
   # State management
   flutter_bloc: ^9.0.0
-  equatable: ^2.0.7
+  equatable: ^2.0.8
 
   # Dependency injection
   get_it: ^8.0.0
